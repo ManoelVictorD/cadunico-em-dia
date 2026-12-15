@@ -17,7 +17,6 @@ O ativo sensível seria a lista de famílias atendidas — por isso o desenho **
 - **Cadeia de suprimentos:** Actions pinadas por SHA + `actions.lock` (workflows **e** dependencies), Dependabot com cooldown de 7 dias, `npm audit --audit-level=high`, Trivy, Socket Firewall, dependency review, SBOM CycloneDX, zizmor, Scorecard.
 - **Site ao vivo:** ZAP DAST semanal (falha em HIGH), uptime horário com issue de alerta, console silencioso verificado com Chromium real (A39).
 - **Regra errada virando "oficial":** regra embarcada versionada com fonte-data, âncora explícita e aviso de confirmar no CRAS em UI, README e relatórios. O app nunca afirma calendário oficial além dos dois fatos da dor.
-- **Canary token (A49):** geração tentada em 15/12/2026 pela rota web do canarytokens.org (POST /generate, tipo web) e pela rota alternativa canarytokens.com — as duas travaram na aprovação/retorno do ambiente, sem entregar token. Ressalva registrada; plantar na próxima passada em que a rota responder (URL tipo web no README + THREAT-MODEL, nunca credencial, nunca acessada por nós). A trava `canary-trava.yml` falha se este registro sumir.
 
 ## 4. Cobertura por catálogo (A57–A64)
 
@@ -33,3 +32,10 @@ O ativo sensível seria a lista de famílias atendidas — por isso o desenho **
 ## 5. Limites honestos
 
 Sem servidor não há como revogar acesso, sincronizar fila entre aparelhos nem provar quem alterou o quê — evolução multi-tenant documentada exige autenticação, autorização por CRAS, trilha de auditoria e a mesma minimização. Prazo calculado é organização, não garantia de benefício.
+
+## Canary token (A49)
+
+Tripwire de deteccao plantado neste repositorio (URL unica no README e no
+THREAT-MODEL). Nunca acessar para testar — acessar dispara o alarme.
+
+https://canarytokens.com/images/4uk9z8oykgodr9slmjvxaqe6u/contact.php

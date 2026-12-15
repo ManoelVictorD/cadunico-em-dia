@@ -43,13 +43,11 @@ Requer Node ≥ 24.24.0 (patch de segurança vigente).
 ## Segurança
 
 Baseline completa aplicada (ver `THREAT-MODEL.md`): CI com lint/testes/build, fuzzing, auditoria de dependências, Gitleaks + TruffleHog, Trivy, Semgrep + CodeQL (security-extended), dependency review, SBOM CycloneDX, actions.lock, zizmor, Socket Firewall, console silencioso (A39), ZAP DAST semanal, Scorecard, uptime e trava do canário.
-- **Canary token (A49):** geração tentada em 15/12/2026 pela rota web do canarytokens.org (POST /generate, tipo web) e pela rota alternativa canarytokens.com — as duas travaram na aprovação/retorno do ambiente, sem entregar token. Ressalva registrada; plantar na próxima passada em que a rota responder (URL tipo web no README + THREAT-MODEL, nunca credencial, nunca acessada por nós). A trava `canary-trava.yml` falha se este registro sumir.
 
 Matriz de testes por camada: [`docs/MATRIZ-TESTES.md`](docs/MATRIZ-TESTES.md).
 
 ## Próximos passos / Roadmap
 
-- Plantar o canário A49 quando a rota do canarytokens responder (ressalva acima).
 - Calendário oficial por município importável (regra editável já suporta o ajuste manual).
 - Versão multi-tenant para prefeituras (contas por CRAS, fila compartilhada) mantendo a minimização: sem CPF/NIS no banco.
 - Lembrete por canal com consentimento registrado, sem guardar contato em texto puro.
@@ -57,3 +55,10 @@ Matriz de testes por camada: [`docs/MATRIZ-TESTES.md`](docs/MATRIZ-TESTES.md).
 ## Licença
 
 MIT — ver `LICENSE`.
+
+## Canary token (A49)
+
+Tripwire de deteccao plantado neste repositorio (URL unica no README e no
+THREAT-MODEL). Nunca acessar para testar — acessar dispara o alarme.
+
+https://canarytokens.com/images/4uk9z8oykgodr9slmjvxaqe6u/contact.php
