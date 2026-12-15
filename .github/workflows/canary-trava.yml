@@ -1,0 +1,34 @@
+# Trava do canário A49 (baseline v2.15/v2.21, regra 39): falha se o README
+# e o THREAT-MODEL não registrarem o canário — URL https plantada OU
+# ressalva explícita de geração travada com alternativa tentada.
+# Verificação por leitura dos arquivos; a URL do canário NUNCA é acessada.
+name: Canário A49 (trava)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  canary-trava:
+    name: Canário A49 registrado (README + THREAT-MODEL)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - name: Conferir registro do canário A49
+        run: |
+          for arquivo in README.md THREAT-MODEL.md; do
+            if grep -Eq 'canarytokens\.(org|com)' "$arquivo" && grep -qi 'A49' "$arquivo"; then
+              echo "A49 OK em $arquivo (URL ou ressalva registrada)"
+            else
+              echo "FALHOU (A49): $arquivo sem registro do canário"
+              exit 1
+            fi
+          done

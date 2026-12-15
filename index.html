@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CadÚnico em Dia — prazo de revisão, biometria, documentos e lembretes antes do bloqueio</title>
+<meta name="description" content="Para CRAS, prefeituras e ONGs: grupo e prazo exato de revisão do Cadastro Único, biometria obrigatória em 01/01/2027, lista de documentos por composição, roteiro presencial e lembretes antes do bloqueio. Gratuito, pt-BR, dados só neste aparelho (LGPD: minimização).">
+<meta name="theme-color" content="#5B2A86">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<script src="./frame-buster.js"></script>
+<link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+<header class="topo"><div class="interno">
+<a class="marca" href="#/">CadÚnico em Dia<small>revisão • biometria • documentos • lembretes</small></a>
+<nav aria-label="Navegação principal"><a href="#/">Painel e fila</a><a href="#/roteiro">Roteiro presencial</a><a href="#/regras">Regras e fontes</a></nav>
+<span class="selo">Sem CPF • sem NIS • só neste aparelho</span>
+</div></header>
+<main id="app" aria-live="polite"><noscript><p class="erro">O CadÚnico em Dia precisa de JavaScript — todo o processamento é local, no seu aparelho.</p></noscript></main>
+<footer class="rodape"><p>CadÚnico em Dia — organização do prazo, <strong>não é canal oficial do Cadastro Único</strong> e não substitui a confirmação no CRAS. Nenhum dado sai deste aparelho; nunca digite CPF, NIS ou nome completo aqui. <a href="#/regras">Regras e fontes</a>.</p></footer>
+<div id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
