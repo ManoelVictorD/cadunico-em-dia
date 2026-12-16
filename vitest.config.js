@@ -6,7 +6,7 @@ export default defineConfig({
       provider: 'v8',
       reporter: ['text', 'json-summary'],
       include: ['src/lib/**'],
-      thresholds: { statements: 96, branches: 80, functions: 100, lines: 100 },
+      thresholds: { statements: 97, branches: 81, functions: 100, lines: 100 },
     },
     
     include: ['tests/**/*.test.js'],
