@@ -52,6 +52,9 @@ workflows:
     '.github/workflows/uptime.yml': []
     '.github/workflows/canary-trava.yml':
         - 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09'
+    '.github/workflows/mutacao.yml':
+        - 'actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09'
+        - 'actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020'
 dependencies:
     'actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae':
         ref: 'v5.0.5'
