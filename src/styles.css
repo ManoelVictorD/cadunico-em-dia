@@ -61,3 +61,10 @@ button:hover{filter:brightness(1.06)}
 textarea{width:100%;min-height:110px;border:1px solid var(--borda);border-radius:10px;padding:12px;font:inherit}
 @media(max-width:640px){.hero{padding:22px}.hero h1{font-size:1.6rem}nav{margin-left:0}}
 @media print{.topo,.rodape,#toast,button{display:none}body{background:#fff}}
+
+/* Personalidade onda 3 (16/12/2026): cartão social — direção própria, fora do esqueleto repetido. */
+body{background-image:radial-gradient(#16653422 1.2px,transparent 1.3px);background-size:20px 20px}
+h1,h2{font-family:inherit;letter-spacing:-.02em}
+section,article,.card,.cartao{border-radius:16px}
+button,.botao{border-radius:16px}
+header{border-bottom:4px solid #166534}
