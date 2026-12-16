@@ -1,7 +1,7 @@
-# Trava do canário A49 (baseline v2.15/v2.21, regra 39): falha se o README
-# e o THREAT-MODEL não registrarem o canário — URL https plantada OU
-# ressalva explícita de geração travada com alternativa tentada.
-# Verificação por leitura dos arquivos; a URL do canário NUNCA é acessada.
+# Trava do canário A49 (F59): falha se a URL https do canary token não
+# constar no README e no THREAT-MODEL. Menção ao serviço sem URL https
+# não aprova — detector tem que detectar a ausência. Verificação só por
+# leitura dos arquivos; a URL do canário NUNCA é acessada.
 name: Canário A49 (trava)
 
 on:
@@ -24,11 +24,11 @@ jobs:
           persist-credentials: false
       - name: Conferir registro do canário A49
         run: |
+          padrao='https://[a-z0-9.-]*canarytokens\.(com|org)/'
           for arquivo in README.md THREAT-MODEL.md; do
-            if grep -Eq 'canarytokens\.(org|com)' "$arquivo" && grep -qi 'A49' "$arquivo"; then
-              echo "A49 OK em $arquivo (URL ou ressalva registrada)"
-            else
-              echo "FALHOU (A49): $arquivo sem registro do canário"
+            if ! grep -Eq "$padrao" "$arquivo"; then
+              echo "::error::FALHOU (A49/F59): URL https do canário ausente em $arquivo — o canário não pode sumir em silêncio."
               exit 1
             fi
+            echo "A49 OK: URL https do canário presente em $arquivo (não acessada)."
           done
