@@ -360,4 +360,5 @@ function render() {
 }
 window.addEventListener('hashchange', render);
 render();
+document.getElementById('carregando-inicial')?.remove();
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(() => {}); }

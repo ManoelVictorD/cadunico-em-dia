@@ -20,6 +20,12 @@
 // biometria e canal de lembrete preferido (sem o número/contato).
 // Tudo fica no aparelho (localStorage); nada é enviado a servidor algum.
 
+/**
+ * @typedef {{ versao: string, fonteData: string, fonte: string,
+ *   biometriaObrigatoriaDesde: string, mesesCicloRevisao: number,
+ *   diaDoPrazo: number, ancoraAtualizacao: string, lembretesDias: number[] }} Regras
+ */
+/** @type {Readonly<Regras>} */
 export const REGRAS_PADRAO = Object.freeze({
   versao: '2026-12-13.1',
   fonteData: '2026-12-13',
