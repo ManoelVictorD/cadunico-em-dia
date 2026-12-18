@@ -1,1 +1,32 @@
-{"background_color": "#FBF4EA", "description": "Prazo de revisão do CadÚnico, biometria, documentos e lembretes antes do bloqueio — tudo local, sem CPF/NIS.", "display": "standalone", "icons": [{"purpose": "any", "sizes": "192x192", "src": "icons/icon-192.png", "type": "image/png"}, {"purpose": "any", "sizes": "512x512", "src": "icons/icon-512.png", "type": "image/png"}, {"purpose": "maskable", "sizes": "512x512", "src": "icons/maskable-512.png", "type": "image/png"}], "lang": "pt-BR", "name": "CadÚnico em Dia", "orientation": "portrait", "scope": "./", "short_name": "CadÚnico em Dia", "start_url": "./", "theme_color": "#5B2A86"}
+{
+  "background_color": "#FBF4EA",
+  "description": "Prazo de revisão do CadÚnico, biometria, documentos e lembretes antes do bloqueio — tudo local, sem CPF/NIS.",
+  "display": "standalone",
+  "icons": [
+    {
+      "purpose": "any",
+      "sizes": "192x192",
+      "src": "icons/icon-192.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "any",
+      "sizes": "512x512",
+      "src": "icons/icon-512.png",
+      "type": "image/png"
+    },
+    {
+      "purpose": "maskable",
+      "sizes": "512x512",
+      "src": "icons/icon-maskable-512.png",
+      "type": "image/png"
+    }
+  ],
+  "lang": "pt-BR",
+  "name": "CadÚnico em Dia",
+  "orientation": "portrait",
+  "scope": "./",
+  "short_name": "CadÚnico em Dia",
+  "start_url": "./",
+  "theme_color": "#5B2A86"
+}

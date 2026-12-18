@@ -62,3 +62,12 @@ Tripwire de deteccao plantado neste repositorio (URL unica no README e no
 THREAT-MODEL). Nunca acessar para testar — acessar dispara o alarme.
 
 https://canarytokens.com/images/4uk9z8oykgodr9slmjvxaqe6u/contact.php
+
+## Como usar
+
+```bash
+npm ci --ignore-scripts
+npm run dev
+```
+
+Testes: rode a suíte do repositório antes de qualquer mudança (comando no `package.json`/CI). Contribuição: veja `CONTRIBUTING.md`.
