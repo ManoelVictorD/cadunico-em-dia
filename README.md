@@ -4,6 +4,10 @@
 
 **Demo:** https://manoelvictord.github.io/cadunico-em-dia/
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual-baselines/desktop.png)
+
 ## A dor
 
 A biometria vira obrigatória no CadÚnico em **01/01/2027** e a revisão cadastral tem **prazo por grupo** (07/01/2027 para quem atualizou em maio/2024) — mas a família costuma descobrir só quando o benefício bloqueia. Quem atende (CRAS, prefeitura, ONG) precisa saber, família a família: qual é o grupo, qual é o prazo exato, quais documentos levar, qual é o roteiro presencial e quando lembrar — sem montar uma planilha com CPF e telefone de todo mundo.
