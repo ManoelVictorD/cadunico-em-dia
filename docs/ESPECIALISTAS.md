@@ -21,7 +21,7 @@ divergência resolve-se por evidência da disciplina, nunca por média.
 | ESP-10 | Cloud/DevOps/SRE | PASSA | SRE Workbook + custo zero → CI completo, timeout por job, actions pinadas por SHA → .github/workflows/ci.yml + actions.lock. |
 | ESP-11 | Segurança ofensiva | PASSA | OWASP WSTG + PayloadsAllTheThings → abuse cases e testes adversariais reais → testes adversarial/fuzz no CI. |
 | ESP-12 | Segurança defensiva/AppSec | PASSA | OWASP CheatSheetSeries → SAST/DAST/SCA/secret-scan + canário A49 → CodeQL/Semgrep/Trivy/gitleaks/ZAP no CI. |
-| ESP-13 | Privacidade/LGPD/governança IA | PASSA | LGPD + guias ANPD → minimização, base legal e limite declarado → THREAT-MODEL + textos de limite na UI. |
+| ESP-13 | Privacidade/LGPD/governança IA | PASSA | LGPD + guias ANPD, minimização, base legal e limite declarado, estado das famílias cifrado pelo cofre AES-GCM em `src/lib/cofre.js` com migração do legado, exportar e apagar provados em `tests/cofre.test.js`. |
 | ESP-14 | QA/testes todas camadas | PASSA | matriz de 51 camadas + A109 antecipatórios → cobertura com threshold, mutação, axe, visual, estados → CI: coverage/mutação/axe/visual-qa/estados. |
 | ESP-15 | Performance | PASSA | web.dev Core Web Vitals → budget medido (bytes/load) como ratchet → performance-budget/elevacao-ui no CI. |
 | ESP-16 | Acessibilidade | PASSA | WCAG 2.2 AA + a11yproject → axe critical/serious = 0 nos 3 viewports → visual-qa-check.mjs (axe-core) reprova critical/serious. |
@@ -72,3 +72,19 @@ divergência resolve-se por evidência da disciplina, nunca por média.
   vocabulário geométrico onde há gráfico/radar, sem dependência nova.
 - Watchlist sem licença (edge-ai-for-beginners, Qwen-SVG) NÃO usada
   como referência aprovada.
+
+## Correção ESP-13 em 2026-12-21 (frente B, passada das 13:30)
+
+Veredito ESP-13 no HEAD deste commit: PASSA. A varredura semanal das
+06:45 apontou estado das famílias e das regras persistido em claro no navegador a partir do
+HEAD anterior `0671cd10d3089f921a417b6157b395d8f59c928a`. Correção aplicada nesta passada: cofre local
+WebCrypto em `src/lib/cofre.js` (AES-GCM 256, chave gerada no aparelho, não
+extraível, guardada no IndexedDB, no padrão provado em agenda-simples
+e simples-hibrido), migração do dado legado em claro na primeira
+carga, fail-closed sem WebCrypto/IndexedDB (nada gravado em claro),
+exportar legível por ação da pessoa e apagar que remove o cifrado e a
+chave. Prova automatizada em `tests/cofre.test.js`: cifra sem vazar texto claro,
+migração do legado, exportar, apagar com cópia antiga indecifrável e
+degradação sem gravar em claro. Interface e identidade visual sem
+mudança de desenho; só o botão de apagar dados do aparelho foi
+acrescentado onde faltava, nas classes já existentes.

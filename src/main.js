@@ -4,24 +4,26 @@ import {
   proximosLembretes, filaOrdenada, resumoPainel, exportarEstado, validarImportacao,
   filaCSV, relatorioMarkdown, lembretesICS, formatarData, totalPessoas, textoSeguro,
 } from './lib/cadunico.js';
+import { criarPersistenciaEstado } from './lib/cofre.js';
 
 const CHAVE = 'cadunico-em-dia-v1';
-let estado = carregar();
+const BANCO_CHAVES = 'cofre-cadunico-em-dia';
+let estado = { familias: structuredClone(FAMILIAS_DEMO), regras: validarRegras(REGRAS_PADRAO) };
 let selecionadaId = estado.familias[0]?.id;
-
-function carregar() {
-  try {
-    const bruto = localStorage.getItem(CHAVE);
-    if (bruto) {
-      const v = validarImportacao(JSON.parse(bruto));
-      if (v.ok && v.familias.length) return { familias: v.familias, regras: v.regras };
-    }
-  } catch { /* volta ao demo */ }
-  return { familias: structuredClone(FAMILIAS_DEMO), regras: validarRegras(REGRAS_PADRAO) };
-}
-function salvar() {
-  try { localStorage.setItem(CHAVE, exportarEstado(estado.familias, estado.regras)); } catch { /* segue em memória */ }
-}
+// Estado persistido só cifrado (cofre ESP-13), com migração do legado.
+const persistencia = criarPersistenciaEstado({
+  chaveLocal: CHAVE,
+  dbNome: BANCO_CHAVES,
+  serializar: () => exportarEstado(estado.familias, estado.regras),
+  aplicar: (texto) => {
+    const v = validarImportacao(JSON.parse(texto));
+    if (!v.ok || !v.familias.length) return false;
+    estado = { familias: v.familias, regras: v.regras };
+    selecionadaId = estado.familias[0]?.id;
+    return true;
+  },
+});
+function salvar() { persistencia.salvar(); }
 const app = document.getElementById('app');
 function el(tag, classe, texto) {
   const n = document.createElement(tag);
@@ -242,7 +244,22 @@ function lembretes() {
   bMd.addEventListener('click', () => baixar('cadunico-em-dia-relatorio.md', relatorioMarkdown(estado.familias, hoje(), estado.regras), 'text/markdown'));
   const bJson = el('button', null, 'Exportar estado (JSON sem dado sensível)');
   bJson.addEventListener('click', () => baixar('cadunico-em-dia-estado.json', exportarEstado(estado.familias, estado.regras), 'application/json'));
-  botoes.append(bIcs, bCsv, bMd, bJson);
+  const bApagar = el('button', null, 'Apagar dados deste aparelho');
+  let confirmandoApagar = false;
+  bApagar.addEventListener('click', () => {
+    if (!confirmandoApagar) {
+      confirmandoApagar = true;
+      bApagar.textContent = 'Confirmar apagar dados deste aparelho';
+      return;
+    }
+    void persistencia.apagar().then(() => {
+        estado = { familias: structuredClone(FAMILIAS_DEMO), regras: validarRegras(REGRAS_PADRAO) };
+        selecionadaId = estado.familias[0]?.id;
+        render();
+        toast('Dados deste aparelho apagados.');
+      });
+  });
+  botoes.append(bIcs, bCsv, bMd, bJson, bApagar);
   sec.append(botoes);
   const ta = el('textarea');
   ta.id = 'importar';
@@ -360,5 +377,6 @@ function render() {
 }
 window.addEventListener('hashchange', render);
 render();
+void persistencia.carregar().then(() => render());
 document.getElementById('carregando-inicial')?.remove();
 if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(() => {}); }
