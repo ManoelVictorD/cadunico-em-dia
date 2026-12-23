@@ -38,9 +38,9 @@ export const REGRAS_PADRAO = Object.freeze({
   lembretesDias: [90, 60, 30, 7, 1],
 });
 
-export const BIOMETRIA_STATUS = ['feita', 'pendente', 'nao-sabe'];
-export const CANAIS_LEMBRETE = ['presencial', 'telefone', 'whatsapp', 'visita'];
-export const LIMITE_FAMILIAS = 500;
+const BIOMETRIA_STATUS = ['feita', 'pendente', 'nao-sabe'];
+const CANAIS_LEMBRETE = ['presencial', 'telefone', 'whatsapp', 'visita'];
+const LIMITE_FAMILIAS = 500;
 
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho',
   'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
@@ -72,7 +72,7 @@ export function parseData(iso) {
   if (d.getUTCFullYear() !== ano || d.getUTCMonth() !== mes - 1 || d.getUTCDate() !== dia) return null;
   return d;
 }
-export function paraISO(d) {
+function paraISO(d) {
   if (!(d instanceof Date) || Number.isNaN(d.getTime())) return null;
   return d.toISOString().slice(0, 10);
 }
