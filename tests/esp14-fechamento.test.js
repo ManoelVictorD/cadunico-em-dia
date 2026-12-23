@@ -74,7 +74,7 @@ describe("ESP-14 compatibilidade e responsivo", () => {
     const html = readFileSync(join(RAIZ, "index.html"), "utf8");
     expect(html).toContain('name="viewport"');
     expect(html).toContain("width=device-width");
-    const css = readFileSync(join(RAIZ, "src/styles.css"), "utf8");
+    const css = readFileSync(join(RAIZ, "src/styles.css"), "utf8") + readFileSync(join(RAIZ, "elevacao-a11y.css"), "utf8");
     expect(css).toContain("@media(max-width:640px)");
     expect(css).toContain("@media print");
     expect(css).toContain("prefers-reduced-motion");
