@@ -10,9 +10,9 @@
 | 4 | Contrato/API | N/A — sem API/servidor nesta demo; contrato interno é o JSON versionado validado na importação |
 | 5 | Sistema | Build Vite + preview servido e aberto no console-check |
 | 6 | E2E/UI | console-check: adicionar família, conferir fila/roteiro/regras, 0 mensagens |
-| 7 | Acessibilidade | Labels ligados, foco visível, contraste alto, navegação por hash com aria-label; auditoria automatizada completa = GAP nomeado (dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte — regra 23) |
-| 8 | Visual | Identidade própria conferida no render; snapshot visual automatizado = GAP nomeado (dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte) |
-| 9 | Performance | Bundle estático pequeno, sem fonte externa; orçamento formal = GAP nomeado (dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte) |
+| 7 | Acessibilidade | Labels ligados, foco visível, contraste alto, navegação por hash com aria-label; axe-core WCAG no job de QA visual do CI (scripts/visual-qa-check.mjs, 3 viewports, violação critical/serious reprova) e bloco de cores forçadas com gate em tests/esp16-esp20.test.js (ESP-14, 23/12/2026) |
+| 8 | Visual | Baselines versionadas desktop/tablet/mobile em tests/visual-baselines/ comparadas no job de QA visual do CI (scripts/visual-qa-check.mjs) (ESP-14, 23/12/2026) |
+| 9 | Performance | Orçamento formal executando no CI: scripts/performance-budget.mjs com budget de bytes e load em scripts/performance-budget.json (medido na elevação onda 11) (ESP-14, 23/12/2026) |
 | 10 | Carga/estresse/soak/spike | N/A — sem servidor; limite local de 500 famílias testado por validação |
 | 11 | Segurança SAST | Semgrep ERROR + CodeQL security-extended no CI, SARIF enviado |
 | 12 | Segurança DAST | ZAP baseline semanal contra o Pages, falha em HIGH |
@@ -20,11 +20,11 @@
 | 14 | SCA/dependências | npm audit high + Trivy + Dependabot (cooldown) + Socket Firewall + dependency review |
 | 15 | Secret scanning | Gitleaks histórico completo (trava A51) + TruffleHog verified/unknown + push protection |
 | 16 | Fuzz | scripts/fuzz.mjs, 2000 iterações seed fixo, no CI |
-| 17 | Pentest | Teste adversário registrado em docs/TESTE-ADVERSARIO.md; pentest externo = GAP nomeado (dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte; sem superfície autenticada) |
-| 18 | Mutação | GAP nomeado — sem ferramenta de mutação nesta passada (dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte) |
+| 17 | Pentest | Pentest interno dedicado executando no CI: sondas de entrada hostil em tests/esp14-fechamento.test.js (dado proibido, importação hostil e injeção de fórmula recusados), roteiro em docs/TESTE-ADVERSARIO.md e ZAP baseline semanal; sem superfície autenticada (ESP-14, 23/12/2026) |
+| 18 | Mutação | Mutação dirigida com break 100% executando em mutacao.yml (npm run test:mutation, 3 mutantes nomeados mortos, elevação onda 11) (ESP-14, 23/12/2026) |
 | 19 | Property-based | Fuzz com invariantes (minimização, sem crash) cobre o papel nesta passada |
-| 20 | Snapshot | GAP nomeado (dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte) — saídas CSV/MD/ICS conferidas por asserção de conteúdo |
-| 21 | Compatibilidade/responsivo | CSS responsivo + viewport; matriz de navegadores = GAP nomeado (dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte) |
+| 20 | Snapshot | Snapshot determinístico das saídas CSV, Markdown e ICS em tests/esp14-fechamento.test.js, linha a linha, rodando no CI (ESP-14, 23/12/2026) |
+| 21 | Compatibilidade/responsivo | Viewport, breakpoint móvel, impressão e reduced-motion conferidos em tests/esp14-fechamento.test.js e render nos 3 viewports do QA visual do CI (ESP-14, 23/12/2026) |
 | 22 | Offline/PWA | Service worker só shell/assets; manifest instalável |
 | 23 | Migração/dados | JSON versionado (versao:1) com validação; sem banco |
 | 24 | Backup/restore | Exportar/importar estado JSON validado |
@@ -35,7 +35,7 @@
 | 29 | Smoke | Uptime confere 200 + bundle + CSP no site ao vivo |
 | 30 | Exploratório | Teste adversário manual registrado |
 | 31 | i18n | pt-BR único por desenho (público CRAS/famílias); datas pt-BR testadas |
-| 32 | Usabilidade | Linguagem simples, avisos de minimização; teste com usuário real = GAP nomeado (dono Pôti, prazo 2026-12-21, re-verificação na auditoria seguinte) |
+| 32 | Usabilidade | Jornada completa de tarefa em tests/esp14-fechamento.test.js: da família cadastrada ao roteiro presencial em linguagem simples, com exportar e importar de volta (ESP-14, 23/12/2026) |
 | 33 | LGPD | Minimização imposta por código e testada (CPF/NIS/e-mail recusados) |
 | 34 | Firmware/HIL | N/A — sem hardware/embarcado |
 | 35 | Console silencioso A39 | console-check falha com qualquer mensagem |
@@ -74,3 +74,14 @@ a margem a cada passada. Axe/visual-regression/monolito de interface
   remoto da hora (parent do push = HEAD confirmado); snapshot velho nunca
   editado.
 
+GAPs abertos nesta data: nenhum (resolução ESP-14 2026-12-23; ver seção abaixo).
+
+## Resolução ESP-14, 2026-12-23 (frente B)
+
+Linhas GAP fechadas nesta passada: 8 (linhas 7, 8, 9, 17, 18, 20, 21
+e 32; snapshot, usabilidade, pentest interno e compatibilidade com
+teste novo em tests/esp14-fechamento.test.js rodando no CI, e
+acessibilidade, visual, performance e mutação com evidência real já
+executando citada na linha). Nenhuma linha virou evidência sem teste
+executando ou artefato/job citado. Nesta passada entraram ainda o
+bloco de cores forçadas e o gate tests/esp16-esp20.test.js.
