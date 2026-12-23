@@ -24,7 +24,7 @@ describe("ESP-14 snapshot das saidas", () => {
   it("CSV da fila e deterministico, linha a linha", () => {
     expect(filaCSV([familia()], HOJE)).toBe(
       "apelido;local_cras;ultima_atualizacao;grupo;prazo_revisao;dias_restantes;situacao;biometria;canal_lembrete;pessoas;documentos_faltando\n" +
-      '"Familia Teste";"CRAS Centro";"15/05/2024";"Grupo do prazo de janeiro/2027";"07/01/2027";"23";"Urgente — até 30 dias";"pendente";"whatsapp";"4";"7",',
+      '\"Familia Teste\";\"CRAS Centro\";\"15/05/2024\";\"Grupo do prazo de janeiro/2027\";\"07/01/2027\";\"23\";\"Urgente — até 30 dias\";\"pendente\";\"whatsapp\";\"4\";\"7\"',
     );
   });
 
