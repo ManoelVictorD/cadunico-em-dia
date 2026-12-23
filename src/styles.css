@@ -91,35 +91,5 @@ body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-ri
    alto) ocupar o espaço, sem esconder nada. */
 #app{min-height:100vh;min-height:100svh}
 
-/* ESP-16 (23/12/2026): cores forcadas do sistema operacional.
-   Estado nunca so por cor: borda, peso e estilo de linha
-   distinguem ativo, erro, aviso e sucesso sem fundo próprio. */
-@media (forced-colors: active) {
-  body { background: Canvas; color: CanvasText; }
-  a { color: LinkText; }
-  button, button.primario, button.perigo, .botao {
-    background: ButtonFace; color: ButtonText;
-    border: 1px solid ButtonText; box-shadow: none; }
-  .campo label, select, input[type=text], input[type=date], input[type=number], .check input, textarea {
-    background: Field; color: FieldText;
-    border: 1px solid ButtonText; box-shadow: none; }
-  [aria-current], [aria-selected="true"], [aria-pressed="true"] {
-    background: Highlight; color: HighlightText;
-    outline: 2px solid Highlight; font-weight: bold; }
-  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
-  button:disabled, input:disabled, select:disabled,
-  textarea:disabled, [aria-disabled="true"] { color: GrayText;
-    border-color: GrayText; }
-  .cartao, .cartao h3, .card {
-    background: Canvas; color: CanvasText;
-    border: 1px solid CanvasText; box-shadow: none; }
-  .selo, .selo-nivel, .selo-nivel.nivel-vencido, .selo-nivel.nivel-urgente, .selo-nivel.nivel-atencao, .selo-nivel.nivel-em-dia {
-    background: Canvas; color: CanvasText;
-    border: 1px solid CanvasText; font-weight: bold; }
-  button.perigo, .familia.nivel-vencido, .selo-nivel.nivel-vencido, .erro {
-    border: 2px solid Highlight; font-weight: bold; }
-  .aviso {
-    border: 2px dashed CanvasText; font-weight: bold; }
-  svg, canvas, img { forced-color-adjust: auto; }
-  ::selection { background: Highlight; color: HighlightText; }
-}
+/* ESP-16 cores forcadas: estado por borda e peso, nunca so cor. */
+@media (forced-colors:active){body,.cartao,.selo-nivel{background:Canvas;color:CanvasText;border:1px solid CanvasText}a{color:LinkText}button,.botao{background:ButtonFace;color:ButtonText;border:1px solid ButtonText}input,select,textarea{background:Field;color:FieldText;border:1px solid ButtonText}[aria-current],[aria-selected=true]{background:Highlight;color:HighlightText;font-weight:bold}:focus-visible{outline:3px solid Highlight;outline-offset:2px}:disabled{color:GrayText}.familia.nivel-vencido,.erro{border:2px solid Highlight;font-weight:bold}.aviso{border:2px dashed CanvasText}::selection{background:Highlight;color:HighlightText}}
