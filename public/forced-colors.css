@@ -1,0 +1,3 @@
+/* ESP-16 cores forcadas: estado por borda e peso, nunca so cor.
+   Carregado so quando o sistema pede cores forcadas. */
+@media (forced-colors:active){body,.cartao,.selo-nivel{background:Canvas;color:CanvasText;border:1px solid CanvasText}a{color:LinkText}button,.botao{background:ButtonFace;color:ButtonText;border:1px solid ButtonText}input,select,textarea{background:Field;color:FieldText;border:1px solid ButtonText}[aria-current],[aria-selected=true]{background:Highlight;color:HighlightText;font-weight:bold}:focus-visible{outline:3px solid Highlight;outline-offset:2px}:disabled{color:GrayText}.familia.nivel-vencido,.erro{border:2px solid Highlight;font-weight:bold}.aviso{border:2px dashed CanvasText}::selection{background:Highlight;color:HighlightText}}

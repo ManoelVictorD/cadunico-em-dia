@@ -11,7 +11,7 @@ const ler = (p) => readFileSync(join(RAIZ, p), "utf8");
 
 describe("ESP-16 cores forcadas e ESP-20 runbook", () => {
   it("CSS da UI declara forced-colors com cores de sistema e foco", () => {
-    for (const arquivo of ["src/styles.css"]) {
+    for (const arquivo of ["public/forced-colors.css"]) {
       const css = ler(arquivo);
       expect(css).toContain("@media (forced-colors: active)");
       const bloco = css.slice(css.indexOf("@media (forced-colors: active)"));
