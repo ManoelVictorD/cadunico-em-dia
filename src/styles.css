@@ -74,15 +74,10 @@ header{border-bottom:4px solid #166534}
 .carregando-inicial{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;gap:.75rem;background:Canvas;color:CanvasText;font-family:system-ui,sans-serif;font-size:1rem}
 .carregando-inicial::before{content:"";width:1.25rem;height:1.25rem;border-radius:50%;border:3px solid currentColor;border-top-color:transparent;animation:carregando-girar .8s linear infinite}
 @keyframes carregando-girar{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.carregando-inicial::before{animation:none}}
 
 /* Elevação ESP-07: safe-area em telas com notch */
 body{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);padding-bottom:env(safe-area-inset-bottom)}
 /* data-elevacao-a11y (ESP-16) */
-:focus-visible{outline:3px solid currentColor;outline-offset:2px}
-.skip-link{position:absolute;left:-9999px;top:0;padding:.6rem 1rem;background:#111827;color:#fff;z-index:9999}
-.skip-link:focus{left:0}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
 /* CLS 2026-12-21 (AUD-04): o estado inicial nasce só pelo JS dentro de
    #app; sem reserva, o rodapé visível saltava 0,146/0,152 (1440/768)
