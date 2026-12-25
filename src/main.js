@@ -82,7 +82,7 @@ function cartoesResumo() {
     return c;
   };
   grade.append(
-    cartao('Famílias na fila', String(r.total), 'Apelido/código apenas — sem CPF, NIS, nome completo ou contato (minimização LGPD).'),
+    cartao('Famílias na fila', String(r.total), 'Apelido/código apenas, sem CPF, NIS, nome completo ou contato (minimização LGPD).'),
     cartao('Vencidas + urgentes', String(r.vencido + r.urgente), `${r.vencido} vencida(s) e ${r.urgente} com prazo em até 30 dias. Essas vão primeiro.`),
     cartao('Biometria pendente', String(r.biometriaPendente), `Obrigatória a partir de ${formatarData(estado.regras.biometriaObrigatoriaDesde)}.`),
     cartao('Documentos faltando', String(r.documentosFaltando), 'Itens da lista por composição ainda não conferidos.'),
@@ -93,7 +93,7 @@ function cartoesResumo() {
 function formularioFamilia() {
   const sec = el('section', 'cartao');
   sec.append(el('h2', null, 'Adicionar família (sem dado sensível)'));
-  sec.append(el('p', null, 'Use apelido ou código interno. O app recusa apelido com CPF, NIS, telefone ou e-mail — de propósito: o que não é coletado não vaza.'));
+  sec.append(el('p', null, 'Use apelido ou código interno. O app recusa apelido com CPF, NIS, telefone ou e-mail, de propósito: o que não é coletado não vaza.'));
   const apelido = entrada('f-apelido', 'text', '', { maxLength: 60, placeholder: 'Ex.: Família Girassol ou código CRAS-042' });
   const local = entrada('f-local', 'text', '', { maxLength: 80, placeholder: 'Ex.: CRAS Centro' });
   const atualizacao = entrada('f-atualizacao', 'date', '2024-05-15');
@@ -150,7 +150,7 @@ function formularioFamilia() {
     estado.familias.push(familia);
     selecionadaId = familia.id;
     salvar(); render();
-    toast('Família adicionada — prazo calculado na fila abaixo.');
+    toast('Família adicionada, prazo calculado na fila abaixo.');
   });
   const p = el('p'); p.append(btn); sec.append(p);
   return sec;
@@ -160,7 +160,7 @@ function detalheFamilia(familia) {
   const s = situacaoFamilia(familia, hoje(), estado.regras);
   const prog = progressoDocumentos(familia);
   const box = el('article', `familia nivel-${s.nivel}`);
-  const titulo = el('h3', null, `${familia.apelido}${familia.local ? ` — ${familia.local}` : ''}`);
+  const titulo = el('h3', null, `${familia.apelido}${familia.local ? `, ${familia.local}` : ''}`);
   const selo = el('span', `selo-nivel nivel-${s.nivel}`, ROTULO_NIVEL[s.nivel]);
   const cab = el('div', 'familia-cab');
   cab.append(titulo, selo);
@@ -186,7 +186,7 @@ function detalheFamilia(familia) {
       salvar(); render();
     });
     const lab = el('label', 'check');
-    lab.append(check, document.createTextNode(`${doc.titulo} — ${doc.detalhe}`));
+    lab.append(check, document.createTextNode(`${doc.titulo}, ${doc.detalhe}`));
     item.append(lab);
     lista.append(item);
   }
@@ -199,7 +199,7 @@ function detalheFamilia(familia) {
   bAtualizou.addEventListener('click', () => {
     familia.ultimaAtualizacao = hoje();
     salvar(); render();
-    toast('Revisão registrada — próximo prazo recalculado.');
+    toast('Revisão registrada, próximo prazo recalculado.');
   });
   const bBio = el('button', null, 'Marcar biometria feita');
   bBio.addEventListener('click', () => { familia.biometria = 'feita'; salvar(); render(); toast('Biometria marcada como feita.'); });
@@ -227,11 +227,11 @@ function lembretes() {
   sec.append(el('h2', null, 'Próximos lembretes (antes do bloqueio)'));
   const lista = proximosLembretes(estado.familias, hoje(), estado.regras, 12);
   if (!lista.length) {
-    sec.append(el('p', null, 'Nenhum lembrete futuro — prazos vencidos pedem ação imediata, não lembrete.'));
+    sec.append(el('p', null, 'Nenhum lembrete futuro, prazos vencidos pedem ação imediata, não lembrete.'));
   } else {
     const ul = el('ul');
     for (const l of lista) {
-      ul.append(el('li', null, `${formatarData(l.data)} — ${l.apelido}: ${l.titulo}. ${l.detalhe}`));
+      ul.append(el('li', null, `${formatarData(l.data)}, ${l.apelido}: ${l.titulo}. ${l.detalhe}`));
     }
     sec.append(ul);
   }
@@ -284,12 +284,12 @@ function paginaPainel() {
   hero.append(el('h1', null, 'O prazo do CadÚnico, antes do bloqueio'));
   hero.append(el('p', null,
     'A biometria vira obrigatória no Cadastro Único em 01/01/2027 e a revisão cadastral tem prazo por grupo '
-    + '(07/01/2027 para quem atualizou em maio/2024) — mas a família costuma descobrir só quando o benefício bloqueia. '
+    + '(07/01/2027 para quem atualizou em maio/2024), mas a família costuma descobrir só quando o benefício bloqueia. '
     + 'O CadÚnico em Dia calcula grupo e prazo exato pela regra embarcada versionada, monta a lista de documentos pela '
     + 'composição da família, entrega o roteiro presencial e agenda lembretes antes do vencimento. Para CRAS, prefeituras '
     + 'e ONGs, em pt-BR, gratuito e só neste aparelho.'));
   const aviso = el('div', 'aviso',
-    'Aviso: ferramenta de organização — não é canal oficial do Cadastro Único. Confirme o calendário e a lista de documentos no CRAS do município. Nunca digite CPF, NIS, nome completo ou telefone aqui.');
+    'Aviso: ferramenta de organização, não é canal oficial do Cadastro Único. Confirme o calendário e a lista de documentos no CRAS do município. Nunca digite CPF, NIS, nome completo ou telefone aqui.');
   app.replaceChildren(hero, aviso, cartoesResumo(), formularioFamilia(), fila(), lembretes());
 }
 
@@ -310,7 +310,7 @@ function paginaRoteiro() {
   sec.append(ol);
   const btn = el('button', 'primario', 'Baixar roteiro (Markdown)');
   btn.addEventListener('click', () => {
-    const texto = `# Roteiro presencial — ${familia.apelido}\n\n`
+    const texto = `# Roteiro presencial: ${familia.apelido}\n\n`
       + roteiroPresencial(familia, hoje(), estado.regras).map((p, i) => `${i + 1}. ${p}`).join('\n')
       + '\n\n> Sem documento nem contato neste arquivo (minimização LGPD). Confirme no CRAS.\n';
     baixar('cadunico-em-dia-roteiro.md', texto, 'text/markdown');
@@ -323,11 +323,11 @@ function paginaRegras() {
   const sec = el('section', 'cartao');
   sec.append(el('h1', null, 'Regras e fontes (editável)'));
   const itens = [
-    `Fonte-data da dor: ${formatarData(REGRAS_PADRAO.fonteData)} — ${REGRAS_PADRAO.fonte}`,
+    `Fonte-data da dor: ${formatarData(REGRAS_PADRAO.fonteData)}, ${REGRAS_PADRAO.fonte}`,
     `Fato 1: biometria obrigatória a partir de ${formatarData(REGRAS_PADRAO.biometriaObrigatoriaDesde)}.`,
     'Fato 2: quem atualizou em maio/2024 tem prazo de revisão em 07/01/2027.',
-    'Todo o resto é regra embarcada versionada e editável abaixo (ciclo em meses + dia do prazo), ancorada no fato 2: maio/2024 + 32 meses, dia 7 = 07/01/2027. Quando o calendário oficial local sair, a prefeitura/CRAS ajusta aqui — o app não inventa regra oficial.',
-    'LGPD — minimização declarada: só apelido/código, contagens da composição, data da última atualização, situação da biometria e canal de lembrete (sem o contato). Apelido com CPF/NIS/telefone/e-mail é recusado. Tudo fica neste aparelho; exportações levam só isso.',
+    'Todo o resto é regra embarcada versionada e editável abaixo (ciclo em meses + dia do prazo), ancorada no fato 2: maio/2024 + 32 meses, dia 7 = 07/01/2027. Quando o calendário oficial local sair, a prefeitura/CRAS ajusta aqui, o app não inventa regra oficial.',
+    'LGPD, minimização declarada: só apelido/código, contagens da composição, data da última atualização, situação da biometria e canal de lembrete (sem o contato). Apelido com CPF/NIS/telefone/e-mail é recusado. Tudo fica neste aparelho; exportações levam só isso.',
     'Limites: não consulta base oficial, não agenda atendimento, não coleta biometria e não garante benefício. A palavra final é do CRAS e do calendário oficial do município.',
   ];
   const ul = el('ul');
@@ -357,7 +357,7 @@ function paginaRegras() {
       lembretesDias: textoSeguro(lembretesDias.value, 60).split(',').map((x) => Number(x.trim())),
       versao: `${REGRAS_PADRAO.versao}+local`,
     });
-    salvar(); render(); toast('Regra atualizada — prazos recalculados.');
+    salvar(); render(); toast('Regra atualizada, prazos recalculados.');
   });
   const bRestaurar = el('button', null, 'Restaurar regra padrão');
   bRestaurar.addEventListener('click', () => {

@@ -29,7 +29,7 @@
 export const REGRAS_PADRAO = Object.freeze({
   versao: '2026-12-13.1',
   fonteData: '2026-12-13',
-  fonte: 'Análise de mercado de 13/12/2026: biometria obrigatória no CadÚnico em 01/01/2027; revisão cadastral com prazo por grupo — 07/01/2027 para quem atualizou em maio/2024.',
+  fonte: 'Análise de mercado de 13/12/2026: biometria obrigatória no CadÚnico em 01/01/2027; revisão cadastral com prazo por grupo, 07/01/2027 para quem atualizou em maio/2024.',
   biometriaObrigatoriaDesde: '2027-01-01',
   mesesCicloRevisao: 32,
   diaDoPrazo: 7,
@@ -153,9 +153,9 @@ export function nivelUrgencia(diasRestantes) {
   return 'em-dia';
 }
 export const ROTULO_NIVEL = {
-  vencido: 'Prazo vencido — risco de bloqueio',
-  urgente: 'Urgente — até 30 dias',
-  atencao: 'Atenção — até 90 dias',
+  vencido: 'Prazo vencido, risco de bloqueio',
+  urgente: 'Urgente, até 30 dias',
+  atencao: 'Atenção, até 90 dias',
   'em-dia': 'Em dia',
   'sem-data': 'Sem data de atualização',
 };
@@ -236,9 +236,9 @@ function hashTexto(s) {
 export function documentosNecessarios(composicaoBruta) {
   const c = normalizarComposicao(composicaoBruta);
   const docs = [
-    { id: 'doc-responsavel', titulo: 'Documento com foto da pessoa responsável pela família', detalhe: 'Levar o documento físico — aqui nunca se digita número de documento.' },
+    { id: 'doc-responsavel', titulo: 'Documento com foto da pessoa responsável pela família', detalhe: 'Levar o documento físico, aqui nunca se digita número de documento.' },
     { id: 'cpf-membros', titulo: 'CPF de todas as pessoas da família (documento físico)', detalhe: 'Confira se todos têm CPF; se alguém não tiver, pergunte no CRAS como regularizar antes do prazo.' },
-    { id: 'comprovante-residencia', titulo: 'Comprovante de residência recente', detalhe: 'Conta de luz/água ou declaração aceita pelo CRAS do município — confirme a lista local.' },
+    { id: 'comprovante-residencia', titulo: 'Comprovante de residência recente', detalhe: 'Conta de luz/água ou declaração aceita pelo CRAS do município, confirme a lista local.' },
     { id: 'comprovante-renda', titulo: 'Comprovantes de renda de quem trabalha', detalhe: 'Carteira de trabalho, contracheque ou declaração de renda informal, conforme o caso.' },
   ];
   if (c.criancas > 0) {
@@ -277,9 +277,9 @@ export function roteiroPresencial(familia, hojeISO, regrasBrutas) {
     'Na hora, confirme: a data da revisão ficou registrada? Qual é o próximo prazo? Peça o comprovante/atendimento por escrito.',
   ];
   if (s.biometria.pendente) {
-    passos.splice(3, 0, `Biometria: ${s.biometria.status === 'nao-sabe' ? 'pergunte se a biometria da pessoa responsável já está coletada' : 'faça a coleta da biometria'} — ela vira obrigatória em ${formatarData(s.biometria.obrigatoriaDesde)}.`);
+    passos.splice(3, 0, `Biometria: ${s.biometria.status === 'nao-sabe' ? 'pergunte se a biometria da pessoa responsável já está coletada' : 'faça a coleta da biometria'}, ela vira obrigatória em ${formatarData(s.biometria.obrigatoriaDesde)}.`);
   }
-  passos.push('Guarde o comprovante em casa e anote aqui a nova data de atualização — o próximo prazo é recalculado na hora.');
+  passos.push('Guarde o comprovante em casa e anote aqui a nova data de atualização, o próximo prazo é recalculado na hora.');
   passos.push(`Documentos desta família: ${docs.length} itens (${docs.map((d) => d.titulo).join('; ')}).`);
   return passos;
 }
@@ -356,7 +356,7 @@ export function validarImportacao(bruto) {
   const familias = [];
   for (const item of bruto.familias) {
     const f = normalizarFamilia(item);
-    if (!f) return { ok: false, erro: 'Uma família foi recusada (apelido com documento/contato ou data inválida) — minimização LGPD.' };
+    if (!f) return { ok: false, erro: 'Uma família foi recusada (apelido com documento/contato ou data inválida), minimização LGPD.' };
     familias.push(f);
   }
   return { ok: true, familias, regras: validarRegras(bruto.regras) };
@@ -384,17 +384,17 @@ export function relatorioMarkdown(familias, hojeISO, regrasBrutas) {
   const hoje = parseData(hojeISO) ? hojeISO : paraISO(new Date());
   const r = resumoPainel(familias, hoje, regras);
   const linhas = [
-    '# CadÚnico em Dia — fila de revisão cadastral',
+    '# CadÚnico em Dia: fila de revisão cadastral',
     '',
     `Gerado em ${formatarData(hoje)} · Regra embarcada v${regras.versao} (fonte-data ${formatarData(regras.fonteData)}) · Biometria obrigatória desde ${formatarData(regras.biometriaObrigatoriaDesde)}`,
     '',
     `Famílias: ${r.total} · vencidas: ${r.vencido} · urgentes (≤30d): ${r.urgente} · atenção (≤90d): ${r.atencao} · em dia: ${r['em-dia']} · biometria pendente: ${r.biometriaPendente}`,
     '',
-    '> Sem CPF, NIS, nome completo ou contato — só apelido/código (minimização LGPD). Confirme o calendário oficial no CRAS.',
+    '> Sem CPF, NIS, nome completo ou contato, só apelido/código (minimização LGPD). Confirme o calendário oficial no CRAS.',
     '',
   ];
   for (const { familia: f, situacao: s } of filaOrdenada(familias, hoje, regras)) {
-    linhas.push(`## ${f.apelido}${f.local ? ` — ${f.local}` : ''}`);
+    linhas.push(`## ${f.apelido}${f.local ? `, ${f.local}` : ''}`);
     linhas.push(`- Última atualização: ${formatarData(f.ultimaAtualizacao)} · ${s.grupo?.rotulo ?? 'grupo a definir'} · prazo: **${formatarData(s.prazo)}** (${s.diasRestantes} dia(s)) · ${ROTULO_NIVEL[s.nivel]}`);
     linhas.push(`- Biometria: ${f.biometria} · Canal de lembrete: ${f.canal} · Pessoas: ${totalPessoas(f.composicao)} · Documentos faltando: ${progressoDocumentos(f).faltam.length}`);
     linhas.push('');
