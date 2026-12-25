@@ -36,19 +36,45 @@ O que aconteceu, como entrou, o que foi contido, o que muda no processo
 
 ## Comando de incidente (ESP-10, 2026-12-25)
 
-Referencia: Google SRE Workbook, gestao de incidente com papeis nomeados.
-Cenario deste projeto: site adulterado virando isca para familia do CadUnico, prazo de revisao calculado errado ou segredo de CI vazado.
+Aqui o dano prático é uma família atendida por CRAS, prefeitura ou ONG
+perder o prazo de revisão do Cadastro Único ou da biometria por confiar
+num cálculo errado desta ferramenta. Os dados ficam no aparelho, só com
+apelido ou código da família, contagens da composição, data da última
+atualização e situação da biometria, sem CPF, NIS, telefone ou e-mail.
+O comando de incidente, com papéis nomeados na linha do Google SRE
+Workbook, protege esse prazo e esse cadastro local, nessa ordem.
 
-- **Comandante do incidente:** Manoel Victor Duarte, mantenedor. Decide
-  conter, reverter ou despublicar, e declara o fim do incidente. Se ele
-  estiver indisponivel, ninguem publica correcao em nome do projeto: o
-  estado seguro e conter e aguardar, nunca improvisar publicacao.
-- **Operacoes:** quem executa a contencao e a correcao, hoje o proprio
-  mantenedor com apoio da Poti. Registra cada acao com horario e HEAD.
-- **Comunicacao:** quem avisa quem reportou e, se houver dado de terceiro
-  envolvido, prepara a comunicacao devida. Hoje o mantenedor, pelo canal
-  do `SECURITY.md`, sem prometer prazo que nao possa cumprir.
-- **Documento vivo do estado:** uma unica nota do incidente com sintoma,
-  alcance, decisoes, horarios e HEAD afetado e corrigido, atualizada a
-  cada mudanca de estado ate o encerramento. Sem documento vivo, o
-  incidente nao esta sob comando.
+Sinais que abrem o incidente, sem esperar confirmação perfeita:
+
+1. O caso âncora deixa de fechar: família que atualizou em maio de 2024
+   precisa cair em 07/01/2027, e qualquer data diferente declara o caso.
+2. A regra embarcada muda sem nova versão e sem fonte e data registradas
+   na tela de regras, ou a biometria deixa de apontar 01/01/2027.
+3. O service worker entrega casca antiga depois de correção publicada,
+   fazendo duas equipes verem prazos diferentes para a mesma família.
+4. Chega relato pelo reporte privado do GitHub ou para
+   victorduarterabelo@gmail.com com o assunto `[segurança] cadunico-em-dia`,
+   ou a página publicada aparece adulterada como isca para famílias.
+
+Papéis. Comandante do incidente: Manoel Victor Duarte, que decide entre
+corrigir a regra, reverter a publicação ou tirar a página do ar, e só ele
+declara o encerramento. Operações: o mantenedor com apoio da Pôti,
+conferindo regra versionada, cache do service worker, fila por urgência
+e exportações em CSV, Markdown e agenda. Comunicação: o mantenedor, com
+primeira resposta em até 72 horas e correção crítica em até 24 horas
+após a confirmação, avisando equipes usuárias de que famílias já
+calculadas na janela afetada precisam de recálculo antes de qualquer
+lembrete de 90, 60, 30, 7 ou 1 dia ser enviado.
+
+Contenção e reversão. Publicação nova para até o comandante decidir.
+Erro de prazo corrige-se na regra embarcada, sobe-se a versão da regra e
+força-se a troca da casca cacheada, para nenhum aparelho seguir com a
+conta velha. Página adulterada volta ao último commit íntegro do Pages
+e é lida ao vivo como visitante. Nenhuma correção pede que a equipe
+apague o cadastro local das famílias: o dado local é a memória do
+atendimento e só é refeito família a família, com conferência.
+
+Documento vivo do estado: uma nota única com a regra e a versão
+afetadas, o intervalo de famílias potencialmente atingidas, horários,
+HEAD suspeito e HEAD corrigido, decisão tomada e prova do recálculo do
+caso âncora. A nota é atualizada a cada mudança até o comandante fechar.
