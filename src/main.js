@@ -371,11 +371,10 @@ function paginaRegras() {
 
 function render() {
   const rota = location.hash || '#/';
-  document.title = rota.startsWith('#/roteiro') ? 'Roteiro ao CRAS | CadÚnico em Dia'
-    : rota.startsWith('#/regras') ? 'Regras de revisão | CadÚnico em Dia' : 'Painel de revisão | CadÚnico em Dia';
   if (rota.startsWith('#/roteiro')) paginaRoteiro();
   else if (rota.startsWith('#/regras')) paginaRegras();
   else paginaPainel();
+  document.title = `${document.querySelector('h1')?.textContent ?? 'CadÚnico em Dia'} | CadÚnico em Dia`;
 }
 window.addEventListener('hashchange', render);
 render();
