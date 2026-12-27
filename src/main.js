@@ -371,11 +371,8 @@ function paginaRegras() {
 
 function render() {
   const rota = location.hash || '#/';
-  document.title = rota.startsWith('#/roteiro')
-    ? 'Roteiro da visita ao CRAS | CadÚnico em Dia'
-    : rota.startsWith('#/regras')
-      ? 'Regras de revisão do cadastro | CadÚnico em Dia'
-      : 'CadÚnico em Dia: revisão, biometria e lembretes';
+  document.title = rota.startsWith('#/roteiro') ? 'Roteiro ao CRAS | CadÚnico em Dia'
+    : rota.startsWith('#/regras') ? 'Regras de revisão | CadÚnico em Dia' : 'Painel de revisão | CadÚnico em Dia';
   if (rota.startsWith('#/roteiro')) paginaRoteiro();
   else if (rota.startsWith('#/regras')) paginaRegras();
   else paginaPainel();
