@@ -371,6 +371,11 @@ function paginaRegras() {
 
 function render() {
   const rota = location.hash || '#/';
+  document.title = rota.startsWith('#/roteiro')
+    ? 'Roteiro da visita ao CRAS | CadÚnico em Dia'
+    : rota.startsWith('#/regras')
+      ? 'Regras de revisão do cadastro | CadÚnico em Dia'
+      : 'CadÚnico em Dia: revisão, biometria e lembretes';
   if (rota.startsWith('#/roteiro')) paginaRoteiro();
   else if (rota.startsWith('#/regras')) paginaRegras();
   else paginaPainel();
@@ -379,4 +384,4 @@ window.addEventListener('hashchange', render);
 render();
 void persistencia.carregar().then(() => render());
 document.getElementById('carregando-inicial')?.remove();
-if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(() => {}); }
+if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js').catch(() => { /* sem service worker o painel abre igual, apenas sem uso fora de linha */ }); }

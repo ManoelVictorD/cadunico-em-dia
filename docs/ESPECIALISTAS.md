@@ -143,3 +143,18 @@ superficie inexistente nomeada, nunca por improbabilidade.
 | CSP da pagina (`index.html`) | `default-src 'self'; script-src 'self'; connect-src 'self'; object-src 'none'` | so a propria origem, sem terceiro |
 | Armazenamento local | cofre AES-GCM 256 com chave nao extraivel no IndexedDB; sem WebCrypto ou IndexedDB nada grava em claro | falha fechada para dado de familia |
 | Entrada de dado proibido | `contemDadoProibido` barra CPF e dado sensivel antes de guardar ou exportar | minimizacao aplicada no codigo |
+
+## ESP-15 a ESP-21 em 2026-12-27
+
+Passada pelas sete praticas no painel de revisao do CadUnico. Nenhuma
+foto ou ilustracao de conteudo entra na pagina, logo nao ha candidato a
+srcset (ESP-15 N/A). As vistas de painel, roteiro da visita ao CRAS e
+regras de revisao ganharam titulo proprio a cada troca de rota
+(ESP-16). A espera pelas fontes na captura visual e o registro do
+service worker deixaram de engolir erro sem explicacao (ESP-17). O
+.env.example novo lista navegador e marcas da plataforma (ESP-18). A
+revisao de dependencias no pull request ja reprovava severidade alta e
+foi conferida no workflow real (ESP-19). O SLO define quando a issue
+horaria chama uma pessoa: data de revisao errada com risco ao beneficio
+(ESP-20). Sem modelo treinado nem servico de inferencia, o esquema de
+treino nao tem onde se aplicar (ESP-21 N/A).
